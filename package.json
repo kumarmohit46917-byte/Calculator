@@ -1,0 +1,59 @@
+{
+  "name": "exactcalc",
+  "version": "1.0.0",
+  "description": "ExactCalc \u2014 All-in-One Offline Desktop Calculator with Class 12 Maths Step-by-Step Solver",
+  "main": "main.js",
+  "author": "ExactCalc",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.exactcalc.desktop",
+    "productName": "ExactCalc",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "manifest.json",
+      "sw.js",
+      "assets/**/*",
+      "icons/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "ExactCalc-Portable.exe"
+    },
+    "nsis": {
+      "artifactName": "ExactCalc-Setup.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ExactCalc"
+    }
+  }
+}
